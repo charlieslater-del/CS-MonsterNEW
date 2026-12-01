@@ -41,10 +41,10 @@ public class Monster {
 
 
     public double damage() { 
-        if(special.equals("pfundstein")){
-            game.getGUI().displayMessage("Wheres your YONDER?");
+        if(special.equals("robotics")){
+            game.getGUI().displayMessage("Is the CAD done?");
         }
-        return Math.round(damage * 100.0) / 100.0; 
+        return Math.round(damage * 40) / 100.0; 
     }
     public int speed() { return speed; }
     public String special() { return this.special; }

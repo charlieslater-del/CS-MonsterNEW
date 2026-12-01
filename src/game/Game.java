@@ -36,19 +36,21 @@ public class Game {
         
         // dificulty selection 
         playerHealth = 100;
-        gui.setPlayerMaxHealth(maxHealth);
+        gui.setPlayerMaxHealth(playerHealth);
         gui.updatePlayerHealth(playerHealth);
         
         monsters = new ArrayList<>();
         monsters.add(new Monster(this)); 
-        monsters.add(new Monster(this, "pfundstein"));
         monsters.add(new Monster(this, "robotics"));
+        monsters.add(new Monster(this, "pfundstein"));
         gui.updateMonsters(monsters);
         
-        
+        //INVENTORY
         inventory = new ArrayList<>();
-        addHealthPotion(40);
-        addBomb(15);
+        addOracleCardMoth(0);
+        addOracleCardWolf(60);
+        addOracleCardBadger(30);
+        addOracleCardCoyote(10);
         addPuppy(100);
         gui.updateInventory(inventory);
         
@@ -108,7 +110,7 @@ public class Game {
     private void attackMonster() {
        Monster target = getRandomLivingMonster();
        // determine damage
-        int damage = (int)(Math.random() * 10 + 10);
+        int damage = (int)(Math.random() * 10 + 20);
        // apply damage
         target.takeDamage(damage);
        // show message
@@ -125,8 +127,8 @@ public class Game {
     }
     
     private void heal() {
-        // random number 0-40
-        int healNumber =(int)(Math.random() * 40); 
+        // random number 0-100
+        int healNumber =(int)(Math.random() * 100); 
         if(playerHealth > maxHealth){
             maxHealth = playerHealth;
             gui.setPlayerMaxHealth(maxHealth);
@@ -149,27 +151,6 @@ public class Game {
 
         
     }
-    //health potion 
-    private void addHealthPotion(int healAmount) {
-        inventory.add(new Item("Health Potion", "🧪", () -> {
-            playerHealth = Math.min(maxHealth, playerHealth + healAmount);
-            gui.updatePlayerHealth(playerHealth);
-            gui.displayMessage("💚 Used Health Potion! Healed " + healAmount + " HP!");
-        }));
-    }
-    
-    //bomb damages all monsters
-    private void addBomb(int damage) {
-        inventory.add(new Item("Bomb", "💣", () -> {
-            for (Monster m : monsters) {
-                if (m.health() > 0) {
-                    m.takeDamage(damage);
-                }
-            }
-            gui.displayMessage("💣 BOOM! All monsters take " + damage + " damage!");
-            gui.updateMonsters(monsters);
-        }));
-    }
 
     //puppy attacks all monsters
     private void addPuppy(int damage){
@@ -183,7 +164,50 @@ public class Game {
             gui.updateMonsters(monsters);
         }));
     }
-    
+
+
+    // the moth and eucalyptus 
+    private void addOracleCardMoth(int damage){
+        inventory.add(new Item("XIII", "🃏", ()->{
+            for(Monster m: monsters){
+                if(m.health() > 0){
+                    m.takeDamage(damage);
+                }
+            }
+        }));
+    }
+
+
+    // the wolf and rose hip
+    private void addOracleCardWolf(int heal){
+        inventory.add(new Item("XXV", "🃏", ()->{
+            playerHealth = Math.min(playerHealth, playerHealth + heal);
+            gui.updatePlayerHealth(playerHealth);
+            gui.displayMessage("You pulled the wolf and rose hip. They granted you " + heal + " health points!");
+        }));
+    }
+
+
+    //the badger and ginkgo 
+    private void addOracleCardBadger(int heal){
+        inventory.add(new Item("XXXII", "🃏", ()-> {
+            playerHealth = Math.min(playerHealth, playerHealth + heal); 
+            gui.updatePlayerHealth(playerHealth);
+            gui.displayMessage("You pulled the badger and ginkgo. They granted you " + heal + " health points!");
+
+        }));
+    }
+
+    // the coyote and datura 
+    private void addOracleCardCoyote(int takeDamage){
+        inventory.add(new Item("XXXVII", "🃏", () ->{
+            if(playerHealth >0){
+                playerHealth -= takeDamage; 
+            }
+            gui.updatePlayerHealth(playerHealth); 
+            gui.displayMessage("You pulled the coyote and datura. You take " + takeDamage + " damage points");
+        }));
+    }
     
    
     private void monsterAttack() {

@@ -128,7 +128,7 @@ public class InventoryPanel extends JPanel {
         
         panel.setMaximumSize(new Dimension(PANEL_WIDTH - 20, 52));
         
-        // Item Icon
+        //  Item Icon
         Font iconFont = new Font("Serif", Font.PLAIN, 22);
         JLabel iconLabel = new JLabel(Emoji.fit(item.getIcon(), iconFont));
         iconLabel.setFont(iconFont);
