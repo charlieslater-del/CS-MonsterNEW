@@ -26,9 +26,7 @@ public class Monster {
         this(game);
         this.special = special;
         if (special.equals("pfundstein")){
-            game.getGUI().displayMessage("Keep leading!");
-        }if (special.equals("robotics")){
-            game.getGUI().displayMessage("is the CAD done?");
+            //game.getGUI().displayMessage("Keep leading!");
         }
         
     }
@@ -42,7 +40,7 @@ public class Monster {
 
     public double damage() { 
         if(special.equals("robotics")){
-            game.getGUI().displayMessage("Is the CAD done?");
+            //game.getGUI().displayMessage("Is the CAD done?");
         }
         return Math.round(damage * 40) / 100.0; 
     }

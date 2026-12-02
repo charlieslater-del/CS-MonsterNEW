@@ -208,6 +208,7 @@ public class Game {
             gui.displayMessage("You pulled the coyote and datura. You take " + takeDamage + " damage points");
         }));
     }
+
     
    
     private void monsterAttack() {
